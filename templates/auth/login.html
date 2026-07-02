@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Login — AI_CHATBOT{% endblock %}
+{% block description %}Sign in to AI_CHATBOT — your intelligent AI assistant.{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}" />
+{% endblock %}
+
+{% block body %}
+<!-- Background -->
+<div class="login-page-body">
+    <div class="login-bg">
+        <div class="blob-extra"></div>
+        <div class="blob-extra2"></div>
+        <div class="login-bg-noise"></div>
+        <!-- Floating particles -->
+        <div class="login-particle"
+            style="width:4px;height:4px;background:#8b5cf6;top:20%;left:15%;animation-delay:0s;animation-duration:5s;">
+        </div>
+        <div class="login-particle"
+            style="width:3px;height:3px;background:#fbbf24;top:70%;left:80%;animation-delay:1.5s;animation-duration:6s;">
+        </div>
+        <div class="login-particle"
+            style="width:5px;height:5px;background:#22d3ee;top:40%;left:5%;animation-delay:3s;animation-duration:7s;">
+        </div>
+        <div class="login-particle"
+            style="width:3px;height:3px;background:#c084fc;top:85%;left:30%;animation-delay:0.8s;animation-duration:5.5s;">
+        </div>
+        <div class="login-particle"
+            style="width:4px;height:4px;background:#6366f1;top:10%;left:75%;animation-delay:2s;animation-duration:8s;">
+        </div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card" role="main">
+
+        <!-- Yellow Header Banner -->
+        <div class="login-header-banner">
+            <div class="login-app-icon">
+                <!-- AI / Bot icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0d0d1a" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="3" />
+                    <circle cx="9" cy="16" r="1.5" fill="#0d0d1a" stroke="none" />
+                    <circle cx="15" cy="16" r="1.5" fill="#0d0d1a" stroke="none" />
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    <line x1="12" y1="3" x2="12" y2="5" />
+                </svg>
+            </div>
+            <h1 class="login-header-title">AI_CHATBOT</h1>
+            <p class="login-header-subtitle">Please Sign in to Continue</p>
+        </div>
+
+        <!-- Form Body -->
+        <div class="login-form-body">
+
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="login-alert {{ 'success' if category == 'success' else '' }}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <!-- Login Form -->
+            <form method="POST" action="{{ url_for('auth.login') }}" id="loginForm" novalidate>
+
+                <!-- Email Field -->
+                <div class="login-input-group">
+                    <label for="email" class="login-input-label">Email</label>
+                    <div class="login-input-wrapper">
+                        <span class="login-input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                        </span>
+                        <input type="email" id="email" name="email" class="login-field-input"
+                            placeholder="you@example.com" required autocomplete="email" />
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="login-input-group">
+                    <label for="password" class="login-input-label">Password</label>
+                    <div class="login-input-wrapper">
+                        <span class="login-input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                        </span>
+                        <input type="password" id="password" name="password" class="login-field-input"
+                            placeholder="Enter your password" required autocomplete="current-password" />
+                        <button type="button" class="login-eye-btn" id="eyeBtn" aria-label="Toggle password visibility"
+                            onclick="toggleLoginPassword()">
+                            <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" style="display:none;">
+                                <path
+                                    d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                                <line x1="1" y1="1" x2="23" y2="23" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me Toggle -->
+                <div class="login-remember-row">
+                    <label class="login-remember-label" for="rememberToggle">
+                        <input type="checkbox" id="rememberToggle" name="remember_me" class="login-toggle-input">
+                        <span class="login-toggle-track">
+                            <span class="login-toggle-thumb"></span>
+                        </span>
+                        <span class="login-remember-text">Remember me</span>
+                    </label>
+                </div>
+
+                <!-- Sign In Button -->
+                <button type="submit" class="login-signin-btn" id="signinBtn">
+                    <span class="login-btn-text">Sign In</span>
+                    <div class="login-btn-spinner"></div>
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="login-divider">
+                <div class="login-divider-line"></div>
+                <span class="login-divider-text">or</span>
+                <div class="login-divider-line"></div>
+            </div>
+
+            <!-- Google OAuth Button -->
+            <a href="{{ url_for('auth.google_login') }}" class="login-google-btn" id="googleLoginBtn"
+                aria-label="Continue with Google">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#EA4335"
+                        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                    <path fill="#4285F4"
+                        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                    <path fill="#FBBC05"
+                        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                    <path fill="#34A853"
+                        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+                </svg>
+                Continue with Google
+            </a>
+
+            <!-- Footer -->
+            <p class="login-footer-text">
+                Don't have an account?
+                <a href="{{ url_for('auth.register') }}" class="login-footer-link">Sign up</a>
+            </p>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}
